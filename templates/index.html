@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Separador de Áudio em Camadas - Meta Demucs v2</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Background lights for aesthetic ambiance -->
+    <div class="bg-glow bg-glow-purple"></div>
+    <div class="bg-glow bg-glow-blue"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20M17 5v14M22 9v6M7 8v8M2 10v4"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Divisor de Áudio AGY</h1>
+                    <p class="subtitle">Separador de Áudio em Stems (Camadas) via Meta Demucs v2</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="version-badge">v2.0.0</span>
+                <button type="button" id="btn-shutdown" class="btn-shutdown" title="Encerrar Servidor e Fechar Aplicativo">
+                    <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10"/>
+                    </svg>
+                    Fechar App
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-workspace">
+            
+            <!-- CONFIGURATION CARD -->
+            <section id="config-card" class="glass-card fade-in">
+                <h2 class="card-title">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="title-icon">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    Configurações de Separação
+                </h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="input-file">Arquivo de Áudio de Entrada</label>
+                    <div class="picker-wrapper">
+                        <input type="text" id="input-file" placeholder="Selecione um arquivo de música..." readonly>
+                        <button type="button" id="btn-browse-file" class="btn-secondary">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                <rect x="7" y="7" width="3" height="9"/>
+                                <rect x="14" y="7" width="3" height="5"/>
+                            </svg>
+                            Buscar Arquivo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="output-dir">Pasta de Destino para as Camadas</label>
+                    <div class="picker-wrapper">
+                        <input type="text" id="output-dir" placeholder="Selecione a pasta onde salvar as tracks..." readonly>
+                        <button type="button" id="btn-browse-folder" class="btn-secondary">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            Escolher Pasta
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Modelo de Inteligência Artificial</label>
+                    <div class="model-cards">
+                        <!-- Model 4 stems -->
+                        <div class="model-card active" data-model="htdemucs">
+                            <div class="model-card-header">
+                                <span class="model-badge badge-blue">Rápido</span>
+                                <h3 class="model-name">4 Camadas (Stems)</h3>
+                            </div>
+                            <p class="model-desc">Separa o áudio em: Vocal, Bateria, Baixo e Outros instrumentos. Ideal para processamento rápido e computadores sem GPU.</p>
+                            <span class="model-model">Modelo: htdemucs</span>
+                        </div>
+                        
+                        <!-- Model 6 stems -->
+                        <div class="model-card" data-model="htdemucs_6s">
+                            <div class="model-card-header">
+                                <span class="model-badge badge-purple">Completo</span>
+                                <h3 class="model-name">6 Camadas (Stems)</h3>
+                            </div>
+                            <p class="model-desc">Separa o áudio em: Vocal, Bateria, Baixo, Piano, Guitarra e Outros. Mais lento, ideal para detalhar arranjos complexos.</p>
+                            <span class="model-model">Modelo: htdemucs_6s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" id="btn-start" class="btn-primary">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+                            <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                        Separar Áudio
+                    </button>
+                </div>
+            </section>
+
+            <!-- PROCESSING STATUS CARD -->
+            <section id="processing-card" class="glass-card hidden">
+                <div class="processing-header">
+                    <h2 class="card-title">
+                        <span class="pulse-dot"></span>
+                        Processando Separação
+                    </h2>
+                    <span id="current-percent" class="percent-display">0%</span>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%;"></div>
+                    </div>
+                    <p id="current-stage" class="stage-text">Iniciando processamento...</p>
+                </div>
+
+                <!-- Console log viewer -->
+                <div class="console-wrapper">
+                    <div class="console-header">
+                        <span>Terminal de Execução (Meta Demucs)</span>
+                        <span class="console-indicator">LOGS ATIVOS</span>
+                    </div>
+                    <pre id="console-logs" class="console-body">Carregando logs do terminal...</pre>
+                </div>
+
+                <div class="action-bar justify-between">
+                    <span class="info-note">Isso pode levar de 1 a 5 minutos por música.</span>
+                    <button type="button" id="btn-cancel" class="btn-danger">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
+                        </svg>
+                        Cancelar
+                    </button>
+                </div>
+            </section>
+
+            <!-- RESULTS & MIXER CARD -->
+            <section id="results-card" class="glass-card hidden">
+                <div class="results-header">
+                    <h2 class="card-title">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="title-icon text-success">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        Áudio Separado com Sucesso!
+                    </h2>
+                </div>
+
+                <!-- Master Controls -->
+                <div class="master-panel">
+                    <div class="master-left">
+                        <button id="master-play" class="btn-circle btn-primary" title="Play">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <polygon points="6 4 20 12 6 20 6 4"/>
+                            </svg>
+                        </button>
+                        <button id="master-pause" class="btn-circle btn-secondary hidden" title="Pause">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <rect x="5" y="4" width="4" height="16"/>
+                                <rect x="15" y="4" width="4" height="16"/>
+                            </svg>
+                        </button>
+                        <button id="master-stop" class="btn-circle btn-secondary" title="Stop">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                <rect x="4" y="4" width="16" height="16" rx="1"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="master-timeline">
+                        <span id="time-current" class="time-label">00:00</span>
+                        <input type="range" id="timeline-slider" min="0" max="100" value="0" class="timeline-range">
+                        <span id="time-total" class="time-label">00:00</span>
+                    </div>
+
+                    <div class="master-volume">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="volume-icon">
+                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                        </svg>
+                        <input type="range" id="master-volume-slider" min="0" max="100" value="80" class="volume-range" title="Volume Geral">
+                    </div>
+                </div>
+
+                <!-- Multi-track Stem Mixer -->
+                <div class="mixer-container">
+                    <div class="mixer-title">Stems Mixer (Mixagem das Camadas)</div>
+                    <div id="stem-tracks-list" class="tracks-list">
+                        <!-- Tracks will be dynamically generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Result Actions -->
+                <div class="action-bar justify-between gap-12 mt-20">
+                    <button type="button" id="btn-open-folder" class="btn-secondary">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Abrir Pasta no Windows Explorer
+                    </button>
+                    
+                    <button type="button" id="btn-reset" class="btn-primary">
+                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
+                            <path d="M23 4v6h-6M1 20v-6h6"/>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                        </svg>
+                        Separar Outro Áudio
+                    </button>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>Demucs AI model by Meta AI Research | Interface Criada para Divisor de Áudio</p>
+        </footer>
+    </div>
+    
+    <!-- Custom Scripts -->
+    <script src="/static/main.js"></script>
+</body>
+</html>
